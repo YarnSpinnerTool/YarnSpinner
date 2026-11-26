@@ -10,6 +10,7 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Diagnostics;
 using Yarn.Shared;
 using Yarn.HostAnalysis;
+using System.Text.Json.Serialization;
 
 #nullable enable
 
@@ -155,8 +156,7 @@ namespace Yarn.Analyser
                 }
                 logger.Dec();
 
-                List<string> commandJSON = [];
-                List<string> functionJSON = [];
+
 
                 ValidateActions(allCommands, converters, context);
                 ValidateActions(allFunctions, converters, context);
@@ -168,6 +168,11 @@ namespace Yarn.Analyser
                     return;
                 }
 
+                var definitionsFile = new DefinitionsFile
+                {
+                    Version = 3
+                };
+
                 // finally we add them to the json
                 foreach (var (yarnName, action, symbol, nameLocation, errors, infos) in allCommands.OrderBy(c => c.yarnName))
                 {
@@ -178,12 +183,22 @@ namespace Yarn.Analyser
                         // I still need to report it, but like how?
                         logger.WriteLine("found a null command action somehow");
                     }
+                    else if (action.Type != ActionType.Command)
+                    {
+                        logger.WriteLine("found a non-command command action somehow");
+                    }
                     else
                     {
                         try
                         {
                             DocstringExtractor.TryCreateDocumentation(symbol, logger, out var documentation);
-                            commandJSON.Add(action.ToJSON(symbol.Locations.First(), projectRoot, errors, infos, documentation));
+
+                            definitionsFile.Commands.Add(
+                                action.ToSerializableCommand(
+                                    symbol.Locations.First(), projectRoot, errors, infos, documentation
+                                )
+                            );
+
                         }
                         catch (System.Exception ex)
                         {
@@ -205,14 +220,14 @@ namespace Yarn.Analyser
                     else
                     {
                         DocstringExtractor.TryCreateDocumentation(symbol, logger, out var documentation);
-                        functionJSON.Add(action.ToJSON(symbol.Locations.First(), projectRoot, errors, infos, documentation));
+                        definitionsFile.Functions.Add(action.ToSerializableFunction(symbol.Locations.First(), projectRoot, errors, infos, documentation));
                     }
                 }
                 logger.WriteLine("created function json");
 
                 // if we don't have any we don't need to write anything to disk
                 // actually can probably early out even earlier...
-                if (commandJSON.Count + functionJSON.Count == 0)
+                if ((definitionsFile.Commands.Count + definitionsFile.Functions.Count) == 0)
                 {
                     logger.WriteLine($"{context.Compilation.AssemblyName} has no actions so skipping ysls generation");
                     return;
@@ -220,17 +235,23 @@ namespace Yarn.Analyser
 
                 if (projectRoot != null)
                 {
-                    List<string> ysls = [
-                        "\"version\":3" ,
-                        $"\"commands\":[\n{string.Join(",\n", commandJSON)}\n]" ,
-                        $"\"functions\":[\n{string.Join(",\n", functionJSON)}\n]" ,
-                    ];
+                    var options = new System.Text.Json.JsonSerializerOptions
+                    {
+                        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingDefault,
+                        PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase,
+                        PropertyNameCaseInsensitive = true,
+                        WriteIndented = true,
+                        Converters =
+                        {
+                            new JsonStringEnumConverter(System.Text.Json.JsonNamingPolicy.CamelCase, false)
+                        }
+                    };
+
+                    var ysls = System.Text.Json.JsonSerializer.Serialize(definitionsFile, options);
 
                     JSONWriter.WriteJSON(
                         context.Compilation.AssemblyName ?? "ERROR",
-                        "{\n" +
-                            string.Join(",\n", ysls) +
-                        "\n}",
+                        ysls,
                         projectRoot,
                         debugWrite: true);
                 }
