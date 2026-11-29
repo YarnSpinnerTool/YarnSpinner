@@ -223,6 +223,11 @@ namespace Yarn.Analyser
                         definitionsFile.Functions.Add(action.ToSerializableFunction(symbol.Locations.First(), projectRoot, errors, infos, documentation));
                     }
                 }
+
+                // Sort functions and commands alphabetically, to make it easier to diff
+                definitionsFile.Functions.Sort((a, b) => a.YarnName.CompareTo(b.YarnName));
+                definitionsFile.Commands.Sort((a, b) => a.YarnName.CompareTo(b.YarnName));
+
                 logger.WriteLine("created function json");
 
                 // if we don't have any we don't need to write anything to disk
