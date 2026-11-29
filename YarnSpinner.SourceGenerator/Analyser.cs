@@ -230,9 +230,16 @@ namespace Yarn.Analyser
 
                 logger.WriteLine("created function json");
 
-                // if we don't have any we don't need to write anything to disk
-                // actually can probably early out even earlier...
-                if ((definitionsFile.Commands.Count + definitionsFile.Functions.Count) == 0)
+
+                // If we have no commands or functions, and the file doesn't already exist, we can skip it.
+                // If it already exists, we'll continue writing to it - it's possible that commands used to exist in it, and we need to note that it now doesn't have any.
+                // (If we didn't, we'd end up with actions in the YSLS that may not actually exist in code.)
+                // (We could also delete the YSLS, but if a .yarnproject is referring to this file specifically by name, it'd cause 'file not found' errors if we deleted it.)
+                var fileAlreadyExists = JSONWriter.JSONExists(context.Compilation.AssemblyName, projectRoot);
+
+                if ((definitionsFile.Commands.Count + definitionsFile.Functions.Count == 0)
+                    && !fileAlreadyExists
+                    )
                 {
                     logger.WriteLine($"{context.Compilation.AssemblyName} has no actions so skipping ysls generation");
                     return;

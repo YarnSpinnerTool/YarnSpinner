@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - When asking for visitation tracking of a subtitled node, we also enable visitation tracking of the hub.
 - `.ysls.json` files are now generated from model objects, rather than being hand-written.
 - Commands and functions in `.ysls.json` files are now sorted alphabetically by their Yarn name, to make the files easier to use in source control.
+- If an assembly used to have actions, and those actions are removed, the `ysls.json` generator will continue writing files for that assembly, rather than leaving potentially invalid data on disk.
 
 ### Fixed
 

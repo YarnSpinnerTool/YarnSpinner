@@ -49,7 +49,7 @@ public static class EmergencyLogger
     public static void ExceptionLog(Exception ex, string? message = null, bool fullEx = false)
     {
         var path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "yarn.sourcegen.logs", $"{Path.GetRandomFileName()}.exception.txt");
-        
+
         List<string> lines = [];
         if (message == null)
         {
@@ -74,7 +74,7 @@ public static class EmergencyLogger
 /// Performs the most basic file logging during source analysis and generation.
 /// You almost certainly do not want or need this class.
 /// </summary>
-public class BasicFileLogger: ILogger
+public class BasicFileLogger : ILogger
 {
     private int depth = 0;
     private readonly string path;
@@ -88,7 +88,7 @@ public class BasicFileLogger: ILogger
     {
         path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "yarn.sourcegen.logs", $"log-{name}.txt");
     }
-    
+
     /// <inheritdoc />
     public void WriteLine(object text)
     {
@@ -149,6 +149,15 @@ public class JSONWriter
             path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "yarn.sourcegen.logs", $"{assembly}.ysls.json");
             File.WriteAllText(path, input);
         }
+    }
+
+    public static bool JSONExists(string? assembly, string? folder)
+    {
+        if (assembly == null || folder == null) { return false; }
+
+        var path = System.IO.Path.Combine(folder, "ProjectSettings", "Packages", "dev.yarnspinner", $"{assembly}.generated.ysls.json");
+
+        return File.Exists(path);
     }
 }
 
