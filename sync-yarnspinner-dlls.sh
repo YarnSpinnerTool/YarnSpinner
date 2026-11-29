@@ -35,8 +35,16 @@ else
     CONFIGURATION=Debug
 fi
 
+GITVERSION_VERSION="7.0.1"
+
+# Check that we're using the expected version of GitVersion
+if [ $(dotnet tool list -g GitVersion.Tool --format json | jq -r ".data[0].version") != $GITVERSION_VERSION ]; then
+    echo "Error: Please install GitVersion.Tool v$GITVERSION_VERSION"
+    exit 1
+fi
+
 cd $YARNSPINNER_FOLDER
-dotnet-gitversion /updateAssemblyInfo
+dotnet-gitversion --update-assembly-info
 mkdir -p .build-tmp
 dotnet clean --configuration $CONFIGURATION
 dotnet build --configuration $CONFIGURATION YarnSpinner.Compiler
