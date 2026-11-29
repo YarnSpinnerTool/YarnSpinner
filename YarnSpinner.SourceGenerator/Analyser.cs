@@ -237,7 +237,7 @@ namespace Yarn.Analyser
                 {
                     var options = new System.Text.Json.JsonSerializerOptions
                     {
-                        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingDefault,
+                        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
                         PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase,
                         PropertyNameCaseInsensitive = true,
                         WriteIndented = true,
