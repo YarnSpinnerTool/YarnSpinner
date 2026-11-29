@@ -8,12 +8,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
-- test plans can now start at subtitled node group nodes
-- can now request `visit` and `visited_count` of subtitled nodes within a node group.
+- Test plans can now start at subtitled node group nodes.
+- `visited()` and `visited_count()` now works for subtitled nodes within a node group.
+  - It was always possible to get the visit status for the named 'hub' node of a node group, but not for any individual members of the group. This is now allowed.
 
 ### Changed
 
-- When asking for visitation tracking of a subtitled node we also enable visitation tracking of the hub
+- When asking for visitation tracking of a subtitled node, we also enable visitation tracking of the hub.
 - `.ysls.json` files are now generated from model objects, rather than being hand-written.
 - Commands and functions in `.ysls.json` files are now sorted alphabetically by their Yarn name, to make the files easier to use in source control.
 
