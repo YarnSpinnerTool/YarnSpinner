@@ -35,10 +35,10 @@ else
     CONFIGURATION=Debug
 fi
 
-GITVERSION_VERSION="7.0.1"
+GITVERSION_VERSION="7"
 
-# Check that we're using the expected version of GitVersion
-if [ $(dotnet tool list -g GitVersion.Tool --format json | jq -r ".data[0].version") != $GITVERSION_VERSION ]; then
+# Check that we're using the expected major version of GitVersion
+if [ $(dotnet tool list -g GitVersion.Tool --format json | jq -r '.data[0].version | split(".") | .[0]' ) != $GITVERSION_VERSION ]; then
     echo "Error: Please install GitVersion.Tool v$GITVERSION_VERSION"
     exit 1
 fi
