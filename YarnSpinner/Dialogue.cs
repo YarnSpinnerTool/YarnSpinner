@@ -510,6 +510,11 @@ namespace Yarn
         /// <seealso cref="StartDialogue(string,CancellationToken)"/>
         public async ValueTask Start(CancellationToken cancellationToken = default)
         {
+            if (cancellationToken.IsCancellationRequested)
+            {
+                LogDebugMessage?.Invoke("Asked to start dialogue but the token is cancelled");
+                return;
+            }
             if (CurrentNode == null)
             {
                 throw new InvalidOperationException("Asked to start dialogue but a start node has not been set");
