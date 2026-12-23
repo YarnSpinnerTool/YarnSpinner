@@ -8,6 +8,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+### Changed
+
+### Fixed
+
+### Removed
+
+## [3.3.3] 2026-12-23
+
+### Added
+
 - Test plans can now start at subtitled node group nodes.
 - `visited()` and `visited_count()` now works for subtitled nodes within a node group.
   - It was always possible to get the visit status for the named 'hub' node of a node group, but not for any individual members of the group. This is now allowed.
@@ -20,10 +30,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - If an assembly used to have actions, and those actions are removed, the `ysls.json` generator will continue writing files for that assembly, rather than leaving potentially invalid data on disk.
 - Dialogue now exits early when attempting to start dialogue with a cancellation token that's already been cancelled.
 - Paths in generated YSLS files now use a consistent path separator (the forward slash `/`), independent of the current operating system.
-
-### Fixed
-
-### Removed
 
 ## [3.3.2] 2026-11-26
 
