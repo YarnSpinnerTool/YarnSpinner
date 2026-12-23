@@ -230,7 +230,6 @@ namespace Yarn.Analyser
 
                 logger.WriteLine("created function json");
 
-
                 // If we have no commands or functions, and the file doesn't already exist, we can skip it.
                 // If it already exists, we'll continue writing to it - it's possible that commands used to exist in it, and we need to note that it now doesn't have any.
                 // (If we didn't, we'd end up with actions in the YSLS that may not actually exist in code.)
@@ -265,7 +264,7 @@ namespace Yarn.Analyser
                         context.Compilation.AssemblyName ?? "ERROR",
                         ysls,
                         projectRoot,
-                        debugWrite: true);
+                        debugWrite: Configuration.WriteDebugFiles);
                 }
                 else
                 {

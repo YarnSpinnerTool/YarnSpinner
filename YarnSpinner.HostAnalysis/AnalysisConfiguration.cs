@@ -18,8 +18,9 @@ namespace Yarn.HostAnalysis
     /// The name and location of this file are not optional!
     /// This file is an ini file and you can set various keys to control how the source generator and analyser work.
     /// <para>
-    /// <c>ys.should_write_debug_files</c> will make it so the generated C# files are also written to disk in the temp folder.
+    /// <c>ys.should_write_debug_files</c> will make it so the generated C# and YSLS JSON files are also written to disk in the temp folder.
     /// You will have had to make the temporary folder first and it's location will change on an OS by OS basis.
+    /// This is something you are unlikely to want to use unless you are working on the analyser itself.
     /// </para>
     /// <para>
     /// <c>ys.should_skip_source_gen</c> will make it so source generation is skipped entirely.
