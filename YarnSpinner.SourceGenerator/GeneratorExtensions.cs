@@ -50,10 +50,8 @@ public static class GeneratorExtensions
         Uri relativeUri = from.MakeRelativeUri(to);
         string relativePath = Uri.UnescapeDataString(relativeUri.ToString());
 
-        if (to.Scheme.Equals("file", StringComparison.InvariantCultureIgnoreCase))
-        {
-            relativePath = relativePath.Replace(System.IO.Path.AltDirectorySeparatorChar, System.IO.Path.DirectorySeparatorChar);
-        }
+        // Use consistent path separators regardless of the OS that we're generating this file on
+        relativePath = relativePath.Replace('\\', '/');
 
         return relativePath;
     }
