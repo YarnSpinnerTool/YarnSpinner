@@ -19,6 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - Commands and functions in `.ysls.json` files are now sorted alphabetically by their Yarn name, to make the files easier to use in source control.
 - If an assembly used to have actions, and those actions are removed, the `ysls.json` generator will continue writing files for that assembly, rather than leaving potentially invalid data on disk.
 - Dialogue now exits early when attempting to start dialogue with a cancellation token that's already been cancelled.
+- Paths in generated YSLS files now use a consistent path separator (the forward slash `/`), independent of the current operating system.
 
 ### Fixed
 
